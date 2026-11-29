@@ -1,0 +1,41 @@
+# ===== SECRETS — NEVER COMMIT =====
+backend/.env
+**/secrets.yml
+**/*.key
+**/*.pem
+
+# ===== BACKEND =====
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/*.jar
+!backend/.mvn/wrapper/maven-wrapper.properties
+backend/.settings/
+backend/.classpath
+backend/.project
+backend/.factorypath
+*.class
+
+# ===== FRONTEND =====
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/coverage/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# ===== LOGS =====
+*.log
+logs/
+npm-debug.log*
+
+# ===== OS =====
+Thumbs.db
+.DS_Store
