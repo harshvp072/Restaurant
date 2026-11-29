@@ -1,17 +1,15 @@
-# ── Build stage ──────────────────────────────────────────────
+# Build stage
 FROM maven:3.9.6-eclipse-temurin-21-jammy AS build
 
 WORKDIR /app
 
-# Cache dependencies first
 COPY pom.xml .
 RUN mvn dependency:go-offline --no-transfer-progress
 
-# Build the app
 COPY src ./src
 RUN mvn clean package -DskipTests --no-transfer-progress
 
-# ── Runtime stage ─────────────────────────────────────────────
+# Runtime stage
 FROM eclipse-temurin:21-jre-jammy
 
 WORKDIR /app
