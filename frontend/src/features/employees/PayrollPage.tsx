@@ -43,12 +43,12 @@ export default function PayrollPage() {
     { key: 'employeeName', header: 'Employee', cell: r => <span className='font-medium'>{r.employeeName || 'Unknown'}</span> },
     { key: 'payPeriodStart', header: 'Pay Period', cell: r => formatDate(r.payPeriodStart) + ' – ' + formatDate(r.payPeriodEnd) },
     { key: 'basicSalary', header: 'Basic Salary', cell: r => formatCurrency(r.basicSalary) },
-    { key: 'overtimePay', header: 'Overtime', cell: r => r.overtimePay > 0 ? <span className='text-orange-600'>{formatCurrency(r.overtimePay)}</span> : '—' },
-    { key: 'deductions', header: 'Deductions', cell: r => r.deductions > 0 ? <span className='text-red-600'>-{formatCurrency(r.deductions)}</span> : '—' },
+    { key: 'overtimePay', header: 'Overtime', cell: r => r.overtimePay > 0 ? <span className='text-orange-600'>{formatCurrency(r.overtimePay)}</span> : '-' },
+    { key: 'deductions', header: 'Deductions', cell: r => r.deductions > 0 ? <span className='text-red-600'>-{formatCurrency(r.deductions)}</span> : '-' },
     { key: 'grossPay', header: 'Gross Pay', cell: r => formatCurrency(r.grossPay) },
     { key: 'netPay', header: 'Net Pay', cell: r => <span className='font-bold text-primary'>{formatCurrency(r.netPay)}</span> },
     { key: 'status', header: 'Status', cell: r => <Badge variant={STATUS_VARIANT[r.status] || 'secondary'}>{r.status}</Badge> },
-    { key: 'paidAt', header: 'Paid On', cell: r => r.paidAt ? formatDate(r.paidAt) : '—' },
+    { key: 'paidAt', header: 'Paid On', cell: r => r.paidAt ? formatDate(r.paidAt) : '-' },
   ]
 
   return (

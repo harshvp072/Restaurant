@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm, useFieldArray } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -380,7 +380,7 @@ export default function RecipesPage() {
                                 <td className="py-1 text-right">{ing.unit}</td>
                                 {cost && (
                                   <td className="py-1 text-right text-orange-600">
-                                    {ing.costContribution != null ? formatCurrency(ing.costContribution) : '—'}
+                                    {ing.costContribution != null ? formatCurrency(ing.costContribution) : '-'}
                                   </td>
                                 )}
                               </tr>

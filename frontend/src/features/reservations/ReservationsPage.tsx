@@ -49,9 +49,9 @@ export default function ReservationsPage() {
     { key: 'reservationDate', header: 'Date', cell: r => formatDate(r.reservationDate) },
     { key: 'reservationTime', header: 'Time', cell: r => <span className='font-mono'>{r.reservationTime}</span> },
     { key: 'partySize', header: 'Guests', cell: r => <span className='flex items-center gap-1'><Users className='h-3.5 w-3.5' />{r.partySize}</span> },
-    { key: 'tableNumber', header: 'Table', cell: r => r.tableNumber ? 'Table ' + r.tableNumber : '—' },
+    { key: 'tableNumber', header: 'Table', cell: r => r.tableNumber ? 'Table ' + r.tableNumber : '-' },
     { key: 'status', header: 'Status', cell: r => <Badge variant={STATUS_VARIANT[r.status] || 'secondary'}>{r.status}</Badge> },
-    { key: 'specialRequests', header: 'Special Requests', cell: r => r.specialRequests || '—' },
+    { key: 'specialRequests', header: 'Special Requests', cell: r => r.specialRequests || '-' },
     { key: 'id', header: '', headerClassName: 'text-right', cell: r => (
       <div className='flex gap-1 justify-end'>
         {r.status === 'PENDING' && <Button size='sm' variant='outline' className='h-7 text-xs text-blue-600' onClick={() => updateStatusMut.mutate({ id: r.id, status: 'CONFIRMED' })}>Confirm</Button>}

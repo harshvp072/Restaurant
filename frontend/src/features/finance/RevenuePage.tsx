@@ -40,10 +40,10 @@ export default function RevenuePage() {
         <div className='flex gap-1'>{PERIODS.map(p => <Button key={p.value} size='sm' variant={period === p.value ? 'default' : 'outline'} className='h-8 text-xs' onClick={() => setPeriod(p.value)}>{p.label}</Button>)}</div>
       </div>
       <div className='grid gap-4 md:grid-cols-4'>
-        <MetricCard title='Total Revenue' value={metrics ? formatCurrency(metrics.todayRevenue) : '—'} icon={IndianRupee} iconBg='bg-green-100' iconColor='text-green-700' change={metrics?.revenueChange} loading={isLoading} />
-        <MetricCard title='Total Orders' value={metrics?.totalOrders ?? '—'} icon={ShoppingBag} iconBg='bg-blue-100' iconColor='text-blue-700' loading={isLoading} />
-        <MetricCard title='Avg. Order Value' value={metrics ? formatCurrency(metrics.avgOrderValue) : '—'} icon={BarChart2} iconBg='bg-purple-100' iconColor='text-purple-700' loading={isLoading} />
-        <MetricCard title='Gross Profit' value={metrics ? formatCurrency(metrics.grossProfit) : '—'} icon={TrendingUp} iconBg='bg-orange-100' iconColor='text-orange-700' loading={isLoading} />
+        <MetricCard title='Total Revenue' value={metrics ? formatCurrency(metrics.todayRevenue) : '-'} icon={IndianRupee} iconBg='bg-green-100' iconColor='text-green-700' change={metrics?.revenueChange} loading={isLoading} />
+        <MetricCard title='Total Orders' value={metrics?.totalOrders ?? '-'} icon={ShoppingBag} iconBg='bg-blue-100' iconColor='text-blue-700' loading={isLoading} />
+        <MetricCard title='Avg. Order Value' value={metrics ? formatCurrency(metrics.avgOrderValue) : '-'} icon={BarChart2} iconBg='bg-purple-100' iconColor='text-purple-700' loading={isLoading} />
+        <MetricCard title='Gross Profit' value={metrics ? formatCurrency(metrics.grossProfit) : '-'} icon={TrendingUp} iconBg='bg-orange-100' iconColor='text-orange-700' loading={isLoading} />
       </div>
       <Card>
         <CardHeader><CardTitle>Revenue Trend</CardTitle><CardDescription>Daily revenue for the selected period</CardDescription></CardHeader>

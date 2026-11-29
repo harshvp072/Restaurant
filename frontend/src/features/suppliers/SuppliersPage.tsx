@@ -43,10 +43,10 @@ export default function SuppliersPage() {
 
   const columns: Column<Supplier>[] = [
     { key: 'name', header: 'Supplier', cell: r => <div><p className='font-medium'>{r.name}</p>{r.contactPerson && <p className='text-xs text-muted-foreground'>{r.contactPerson}</p>}</div> },
-    { key: 'phone', header: 'Phone', cell: r => r.phone || '—' },
-    { key: 'email', header: 'Email', cell: r => r.email || '—' },
-    { key: 'gstin', header: 'GSTIN', cell: r => r.gstin || '—' },
-    { key: 'paymentTerms', header: 'Payment Terms', cell: r => r.paymentTerms || '—' },
+    { key: 'phone', header: 'Phone', cell: r => r.phone || '-' },
+    { key: 'email', header: 'Email', cell: r => r.email || '-' },
+    { key: 'gstin', header: 'GSTIN', cell: r => r.gstin || '-' },
+    { key: 'paymentTerms', header: 'Payment Terms', cell: r => r.paymentTerms || '-' },
     { key: 'outstandingBalance', header: 'Outstanding', cell: r => <span className={r.outstandingBalance > 0 ? 'font-semibold text-orange-600' : 'text-muted-foreground'}>{formatCurrency(r.outstandingBalance)}</span> },
     { key: 'isActive', header: 'Status', cell: r => <Badge variant={r.isActive ? 'success' : 'secondary'}>{r.isActive ? 'Active' : 'Inactive'}</Badge> },
     { key: 'id', header: '', headerClassName: 'text-right', cell: r => <div className='flex gap-1 justify-end'><Button size='icon-sm' variant='outline' onClick={() => openEdit(r)}><Pencil className='h-3 w-3' /></Button><Button size='icon-sm' variant='outline' className='text-destructive' onClick={() => { if (confirm('Delete?')) deleteMut.mutate(r.id) }}><Trash2 className='h-3 w-3' /></Button></div> },

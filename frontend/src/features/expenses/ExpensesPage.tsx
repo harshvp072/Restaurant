@@ -81,11 +81,11 @@ export default function ExpensesPage() {
   const columns: Column<Expense>[] = [
     { key: 'expenseDate', header: 'Date', cell: r => formatDate(r.expenseDate) },
     { key: 'title', header: 'Title', cell: r => <span className="font-medium">{r.title}</span> },
-    { key: 'categoryName', header: 'Category', cell: r => r.categoryName || '—' },
+    { key: 'categoryName', header: 'Category', cell: r => r.categoryName || '-' },
     { key: 'amount', header: 'Amount', cell: r => <span className="font-semibold text-red-600">{formatCurrency(r.amount)}</span> },
-    { key: 'paymentMethod', header: 'Payment', cell: r => r.paymentMethod || '—' },
-    { key: 'isRecurring', header: 'Recurring', cell: r => r.isRecurring ? '✓' : '—' },
-    { key: 'notes', header: 'Notes', cell: r => r.notes || '—' },
+    { key: 'paymentMethod', header: 'Payment', cell: r => r.paymentMethod || '-' },
+    { key: 'isRecurring', header: 'Recurring', cell: r => r.isRecurring ? '✓' : '-' },
+    { key: 'notes', header: 'Notes', cell: r => r.notes || '-' },
     {
       key: 'id', header: '', headerClassName: 'text-right',
       cell: r => (

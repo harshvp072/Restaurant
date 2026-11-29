@@ -46,7 +46,7 @@ export default function CustomersPage() {
 
   const columns: Column<Customer>[] = [
     { key: 'name', header: 'Customer', cell: r => <div className='flex items-center gap-2'><div className='h-7 w-7 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-semibold'>{r.name[0]}</div><div><p className='font-medium'>{r.name}</p>{r.email && <p className='text-xs text-muted-foreground'>{r.email}</p>}</div></div> },
-    { key: 'phone', header: 'Phone', cell: r => r.phone || '—' },
+    { key: 'phone', header: 'Phone', cell: r => r.phone || '-' },
     { key: 'totalOrders', header: 'Orders', cell: r => <span className='font-medium'>{r.totalOrders}</span> },
     { key: 'totalSpent', header: 'Total Spent', cell: r => <span className='font-semibold text-primary'>{formatCurrency(r.totalSpent)}</span> },
     { key: 'membershipLevel', header: 'Membership', cell: r => <Badge variant={MEMBERSHIP_VARIANT[r.membershipLevel] || 'secondary'}>{r.membershipLevel}</Badge> },

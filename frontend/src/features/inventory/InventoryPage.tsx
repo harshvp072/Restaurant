@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/authStore'
@@ -49,13 +49,13 @@ export default function InventoryPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-4">
-        <MetricCard title="Total Ingredients" value={summary?.totalIngredients ?? '—'}
+        <MetricCard title="Total Ingredients" value={summary?.totalIngredients ?? '-'}
           icon={Package} iconBg="bg-blue-100" iconColor="text-blue-700" loading={isLoading} />
-        <MetricCard title="Low Stock Items" value={summary?.lowStockCount ?? '—'}
+        <MetricCard title="Low Stock Items" value={summary?.lowStockCount ?? '-'}
           icon={AlertTriangle} iconBg="bg-orange-100" iconColor="text-orange-700" loading={isLoading} />
-        <MetricCard title="Out of Stock" value={summary?.outOfStockCount ?? '—'}
+        <MetricCard title="Out of Stock" value={summary?.outOfStockCount ?? '-'}
           icon={TrendingDown} iconBg="bg-red-100" iconColor="text-red-700" loading={isLoading} />
-        <MetricCard title="Total Inventory Value" value={summary ? formatCurrency(summary.totalValue) : '—'}
+        <MetricCard title="Total Inventory Value" value={summary ? formatCurrency(summary.totalValue) : '-'}
           icon={Package} iconBg="bg-green-100" iconColor="text-green-700" loading={isLoading} />
       </div>
 

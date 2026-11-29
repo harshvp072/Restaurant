@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/store/authStore'
 import { api, extractData } from '@/lib/api'
@@ -50,10 +50,10 @@ export default function StockMovementsPage() {
         </span>
       ),
     },
-    { key: 'unitCost', header: 'Unit Cost', cell: r => r.unitCost ? formatCurrency(r.unitCost) : '—' },
-    { key: 'referenceType', header: 'Reference', cell: r => r.referenceType || '—' },
-    { key: 'performedByName', header: 'By', cell: r => r.performedByName || '—' },
-    { key: 'notes', header: 'Notes', cell: r => r.notes || '—' },
+    { key: 'unitCost', header: 'Unit Cost', cell: r => r.unitCost ? formatCurrency(r.unitCost) : '-' },
+    { key: 'referenceType', header: 'Reference', cell: r => r.referenceType || '-' },
+    { key: 'performedByName', header: 'By', cell: r => r.performedByName || '-' },
+    { key: 'notes', header: 'Notes', cell: r => r.notes || '-' },
   ]
 
   return (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
@@ -98,7 +98,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <MetricCard
           title="Total Revenue"
-          value={metrics ? formatCurrency(metrics.todayRevenue) : '—'}
+          value={metrics ? formatCurrency(metrics.todayRevenue) : '-'}
           change={metrics?.revenueChange}
           icon={IndianRupee}
           iconBg="bg-green-100"
@@ -107,7 +107,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Total Orders"
-          value={metrics?.totalOrders ?? '—'}
+          value={metrics?.totalOrders ?? '-'}
           change={metrics?.ordersChange}
           icon={ShoppingBag}
           iconBg="bg-blue-100"
@@ -116,7 +116,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Avg. Order Value"
-          value={metrics ? formatCurrency(metrics.avgOrderValue) : '—'}
+          value={metrics ? formatCurrency(metrics.avgOrderValue) : '-'}
           icon={BarChart2}
           iconBg="bg-purple-100"
           iconColor="text-purple-700"
@@ -124,7 +124,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Gross Profit"
-          value={metrics ? formatCurrency(metrics.grossProfit) : '—'}
+          value={metrics ? formatCurrency(metrics.grossProfit) : '-'}
           subtitle={metrics ? `Food cost: ${metrics.foodCostPct.toFixed(1)}%` : undefined}
           icon={TrendingUp}
           iconBg="bg-orange-100"
@@ -133,7 +133,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Net Profit"
-          value={metrics ? formatCurrency(metrics.netProfit) : '—'}
+          value={metrics ? formatCurrency(metrics.netProfit) : '-'}
           icon={TrendingUp}
           iconBg="bg-teal-100"
           iconColor="text-teal-700"
@@ -141,7 +141,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Total Expenses"
-          value={metrics ? formatCurrency(metrics.totalExpenses) : '—'}
+          value={metrics ? formatCurrency(metrics.totalExpenses) : '-'}
           icon={IndianRupee}
           iconBg="bg-red-100"
           iconColor="text-red-700"
@@ -149,7 +149,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Pending Orders"
-          value={metrics?.pendingOrders ?? '—'}
+          value={metrics?.pendingOrders ?? '-'}
           icon={ChefHat}
           iconBg="bg-yellow-100"
           iconColor="text-yellow-700"
@@ -157,7 +157,7 @@ export default function DashboardPage() {
         />
         <MetricCard
           title="Staff Present"
-          value={metrics?.employeesPresent ?? '—'}
+          value={metrics?.employeesPresent ?? '-'}
           icon={Users}
           iconBg="bg-indigo-100"
           iconColor="text-indigo-700"

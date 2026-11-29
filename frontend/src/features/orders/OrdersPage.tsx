@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useAuthStore } from '@/store/authStore'
 import { api, extractData } from '@/lib/api'
@@ -70,9 +70,9 @@ export default function OrdersPage() {
     { key: 'orderNumber', header: 'Order #', cell: r => <span className="font-mono font-semibold">#{r.orderNumber}</span> },
     { key: 'createdAt', header: 'Time', cell: r => formatDate(r.createdAt, 'hh:mm a') },
     { key: 'orderType', header: 'Type', cell: r => <Badge variant="secondary" className="text-[10px]">{r.orderType.replace('_', '-')}</Badge> },
-    { key: 'tableNumber', header: 'Table', cell: r => r.tableNumber ? `T${r.tableNumber}` : '—' },
+    { key: 'tableNumber', header: 'Table', cell: r => r.tableNumber ? `T${r.tableNumber}` : '-' },
     { key: 'customerName', header: 'Customer', cell: r => r.customerName || 'Walk-in' },
-    { key: 'itemCount', header: 'Items', cell: r => r.itemCount ?? '—' },
+    { key: 'itemCount', header: 'Items', cell: r => r.itemCount ?? '-' },
     { key: 'totalAmount', header: 'Total', cell: r => <span className="font-semibold">{formatCurrency(r.totalAmount)}</span> },
     {
       key: 'status', header: 'Status',

@@ -37,8 +37,8 @@ export default function AttendancePage() {
   const onLeave = attendance.filter(a => a.status === 'LEAVE').length
   const halfDay = attendance.filter(a => a.status === 'HALF_DAY').length
 
-  const formatTime = (ts?: string) => ts ? new Date(ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '—'
-  const hoursWorked = (rec: AttendanceRecord) => { if (!rec.checkIn || !rec.checkOut) return '—'; const h = (new Date(rec.checkOut).getTime() - new Date(rec.checkIn).getTime()) / 3600000; return h.toFixed(1) + 'h' }
+  const formatTime = (ts?: string) => ts ? new Date(ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '-'
+  const hoursWorked = (rec: AttendanceRecord) => { if (!rec.checkIn || !rec.checkOut) return '-'; const h = (new Date(rec.checkOut).getTime() - new Date(rec.checkIn).getTime()) / 3600000; return h.toFixed(1) + 'h' }
 
   const columns: Column<AttendanceRecord>[] = [
     { key: 'employeeName', header: 'Employee', cell: r => <div className='flex items-center gap-2'><div className='h-7 w-7 rounded-full bg-primary/10 text-primary flex items-center justify-center text-xs font-semibold'>{r.employeeName[0]}</div><span className='font-medium'>{r.employeeName}</span></div> },
@@ -46,8 +46,8 @@ export default function AttendancePage() {
     { key: 'checkOut', header: 'Check Out', cell: r => <span className='text-orange-600 font-medium'>{formatTime(r.checkOut)}</span> },
     { key: 'status', header: 'Status', cell: r => <Badge variant={STATUS_VARIANT[r.status] || 'secondary'}>{r.status.replace('_', ' ')}</Badge> },
     { key: 'overtimeHours', header: 'Hours Worked', cell: r => hoursWorked(r) },
-    { key: 'overtimeHours', header: 'Overtime', cell: r => r.overtimeHours > 0 ? <span className='text-orange-600'>{r.overtimeHours}h</span> : '—' },
-    { key: 'notes', header: 'Notes', cell: r => r.notes || '—' },
+    { key: 'overtimeHours', header: 'Overtime', cell: r => r.overtimeHours > 0 ? <span className='text-orange-600'>{r.overtimeHours}h</span> : '-' },
+    { key: 'notes', header: 'Notes', cell: r => r.notes || '-' },
   ]
 
   return (

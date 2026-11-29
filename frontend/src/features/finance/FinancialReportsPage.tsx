@@ -20,9 +20,9 @@ export default function FinancialReportsPage() {
   const { data: topItems = [], isLoading } = useQuery<TopItem[]>({ queryKey: ['top-items', branchId], queryFn: () => api.get<{ data: TopItem[] }>('/branches/' + branchId + '/dashboard/top-items?filter=THIS_MONTH').then(extractData), enabled: !!branchId })
 
   const reportCards = [
-    { title: 'Profit & Loss Statement', desc: 'Full P&L with revenue, COGS, and net profit breakdown', icon: TrendingUp, color: 'bg-green-100', iconColor: 'text-green-700', value: metrics ? 'Net: ' + formatCurrency(metrics.netProfit) : '—', href: '/finance/pnl' },
-    { title: 'Sales Report', desc: 'Revenue trends, top items, and category performance', icon: BarChart2, color: 'bg-blue-100', iconColor: 'text-blue-700', value: metrics ? formatCurrency(metrics.todayRevenue) + ' this month' : '—', href: '/finance/revenue' },
-    { title: 'Expense Report', desc: 'All recorded expenses by category and date', icon: Receipt, color: 'bg-orange-100', iconColor: 'text-orange-700', value: metrics ? 'Expenses: ' + formatCurrency(metrics.totalExpenses) : '—', href: '/expenses' },
+    { title: 'Profit & Loss Statement', desc: 'Full P&L with revenue, COGS, and net profit breakdown', icon: TrendingUp, color: 'bg-green-100', iconColor: 'text-green-700', value: metrics ? 'Net: ' + formatCurrency(metrics.netProfit) : '-', href: '/finance/pnl' },
+    { title: 'Sales Report', desc: 'Revenue trends, top items, and category performance', icon: BarChart2, color: 'bg-blue-100', iconColor: 'text-blue-700', value: metrics ? formatCurrency(metrics.todayRevenue) + ' this month' : '-', href: '/finance/revenue' },
+    { title: 'Expense Report', desc: 'All recorded expenses by category and date', icon: Receipt, color: 'bg-orange-100', iconColor: 'text-orange-700', value: metrics ? 'Expenses: ' + formatCurrency(metrics.totalExpenses) : '-', href: '/expenses' },
   ]
 
   const columns: Column<TopItem>[] = [

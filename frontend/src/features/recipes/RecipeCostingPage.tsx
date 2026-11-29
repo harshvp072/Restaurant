@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/store/authStore'
 import { api, extractData } from '@/lib/api'
@@ -86,16 +86,16 @@ export default function RecipeCostingPage() {
                   return (
                     <tr key={recipe.id} className="border-b border-border last:border-0 hover:bg-muted/30">
                       <td className="px-4 py-3 font-medium">{recipe.name}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{recipe.menuItemName || '—'}</td>
+                      <td className="px-4 py-3 text-muted-foreground">{recipe.menuItemName || '-'}</td>
                       <td className="px-4 py-3 text-orange-600 font-semibold">{formatCurrency(recipe.costPerServing)}</td>
-                      <td className="px-4 py-3">{recipe.sellingPrice ? formatCurrency(recipe.sellingPrice) : '—'}</td>
+                      <td className="px-4 py-3">{recipe.sellingPrice ? formatCurrency(recipe.sellingPrice) : '-'}</td>
                       <td className="px-4 py-3">
                         {recipe.grossProfit != null ? (
                           <span className={`flex items-center gap-1 font-semibold ${recipe.grossProfit >= 0 ? 'text-green-600' : 'text-red-500'}`}>
                             {recipe.grossProfit >= 0 ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
                             {formatCurrency(recipe.grossProfit)}
                           </span>
-                        ) : '—'}
+                        ) : '-'}
                       </td>
                       <td className="px-4 py-3">
                         {pct > 0 ? (
@@ -110,7 +110,7 @@ export default function RecipeCostingPage() {
                               {pct.toFixed(1)}%
                             </span>
                           </div>
-                        ) : '—'}
+                        ) : '-'}
                       </td>
                       <td className="px-4 py-3">
                         <Badge variant={statusVariant as 'destructive' | 'warning' | 'success'}>{status}</Badge>

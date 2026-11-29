@@ -49,7 +49,7 @@ export default function PurchaseOrdersPage() {
 
   const columns: Column<PO>[] = [
     { key: 'poNumber', header: 'PO Number', cell: r => <span className='font-mono font-semibold'>#{r.poNumber}</span> },
-    { key: 'supplierName', header: 'Supplier', cell: r => r.supplierName || '—' },
+    { key: 'supplierName', header: 'Supplier', cell: r => r.supplierName || '-' },
     { key: 'orderDate', header: 'Order Date', cell: r => formatDate(r.orderDate) },
     { key: 'totalAmount', header: 'Total', cell: r => <span className='font-semibold'>{formatCurrency(r.totalAmount)}</span> },
     { key: 'paidAmount', header: 'Paid', cell: r => formatCurrency(r.paidAmount) },
